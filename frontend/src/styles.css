@@ -1,0 +1,113 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #17324d;
+  background: #f2f6fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #0b4f6c;
+  color: white;
+}
+
+.barra a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.5rem;
+}
+
+.barra a.active {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.marca {
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin-left: 0 !important;
+}
+
+.contenido {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.tarjeta {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(11, 79, 108, 0.12);
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  padding: 0.6rem;
+  border: 1px solid #b9c7d4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  background: #0b4f6c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boton-enlace {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  background: #0b4f6c;
+  color: white !important;
+  border-radius: 6px;
+  text-decoration: none !important;
+}
+
+.resultado {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #e5f4ec;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.error {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fdeaea;
+  border-radius: 6px;
+}
