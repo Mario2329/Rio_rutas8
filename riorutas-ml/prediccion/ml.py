@@ -27,11 +27,10 @@ def cargar():
     import keras
 
     modelo, prep, meta = archivos
-    return (
-        keras.models.load_model(modelo, compile=False),
-        joblib.load(prep),
-        json.loads(meta.read_text(encoding="utf-8")),
-    )
+    metadata = json.loads(meta.read_text(encoding="utf-8"))
+    if not metadata.get("combinaciones_entrenamiento"):
+        raise ModeloNoDisponible("Falta la cobertura por ruta y embarcación del modelo.")
+    return keras.models.load_model(modelo, compile=False), joblib.load(prep), metadata
 
 
 def predecir(datos):
@@ -40,9 +39,9 @@ def predecir(datos):
 
     fila = {**datos, "origen": datos["origen"].strip().lower(),
             "destino": datos["destino"].strip().lower()}
-    rutas = meta.get("rutas_entrenamiento")
-    if rutas is not None and [fila["origen"], fila["destino"]] not in rutas:
-        raise RutaDesconocida("La ruta no figura en los datos de entrenamiento.")
+    combinacion = {campo: fila[campo] for campo in ("origen", "destino", "tipo_embarcacion")}
+    if combinacion not in meta["combinaciones_entrenamiento"]:
+        raise RutaDesconocida("La combinación de ruta y embarcación no figura en el entrenamiento.")
     variables = prep.transform(pd.DataFrame([fila]))
     horas = float(modelo.predict(variables, verbose=0)[0][0])
     if not math.isfinite(horas) or horas <= 0:

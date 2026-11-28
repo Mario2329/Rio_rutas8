@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "mae_test": 1.7773,
+  "mae_base": 30.3324,
+  "filas": 384,
+  "filas_prueba": 77,
+  "archivo_datos": "viajes_sinteticos.csv",
+  "datos_sinteticos": true,
+  "salidas_referenciales": 12,
+  "evaluacion_principal": "particion aleatoria por filas 80/20",
+  "evaluacion_agrupada": {
+    "salidas_prueba": [
+      1,
+      10,
+      11
+    ],
+    "filas_prueba": 96,
+    "mae_test": 10.056225108186405,
+    "mae_base": 31.48743055555555
+  },
+  "semilla": 42,
+  "python": "3.13.18",
+  "dependencias": {
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.0"
+  },
+  "rutas_entrenamiento": [
+    [
+      "iquitos",
+      "caballococha"
+    ],
+    [
+      "iquitos",
+      "nauta"
+    ],
+    [
+      "iquitos",
+      "pucallpa"
+    ],
+    [
+      "iquitos",
+      "requena"
+    ],
+    [
+      "iquitos",
+      "santa rosa"
+    ],
+    [
+      "iquitos",
+      "yurimaguas"
+    ]
+  ],
+  "combinaciones_entrenamiento": [
+    {
+      "origen": "iquitos",
+      "destino": "caballococha",
+      "tipo_embarcacion": "lancha"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "nauta",
+      "tipo_embarcacion": "lancha"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "nauta",
+      "tipo_embarcacion": "rapido"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "pucallpa",
+      "tipo_embarcacion": "lancha"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "requena",
+      "tipo_embarcacion": "rapido"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "santa rosa",
+      "tipo_embarcacion": "rapido"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "yurimaguas",
+      "tipo_embarcacion": "lancha"
+    },
+    {
+      "origen": "iquitos",
+      "destino": "yurimaguas",
+      "tipo_embarcacion": "rapido"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ Generated for Django 5.2 LTS. Keep this project separate from the Node/Express
 CRUD API: Django only serves ML predictions.
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -83,9 +84,9 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+origenes_frontend = os.environ.get(
+    "RIORUTAS_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+)
+CORS_ALLOWED_ORIGINS = [origen.strip() for origen in origenes_frontend.split(",") if origen.strip()]
 
 REST_FRAMEWORK = {"UNAUTHENTICATED_USER": None}

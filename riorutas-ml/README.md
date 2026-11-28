@@ -15,17 +15,15 @@ de tiempo de viaje de RíoRutas.
 ## Arrancar
 
 ```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\activate
-python --version          # debe mostrar Python 3.12.x
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver 8000
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py test prediccion
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-> El cuaderno de Colab genera un ZIP con los artefactos **y un `requirements.txt`
-> con las versiones exactas de ML**. Cópialo aquí para reemplazar el archivo base.
-> Sin los artefactos, la API responde con estimaciones referenciales (ver abajo).
+El entorno usa las versiones de ML de Colab. El modelo y el preprocesador se
+cargan en la primera consulta y se reutilizan en las siguientes.
 
 Probar en Postman/Thunder Client:
 
@@ -43,18 +41,10 @@ Content-Type: application/json
 }
 ```
 
-Respuesta cuando el modelo está cargado:
-
-```json
-{
-  "horas_estimadas": 11.5,
-  "mae_horas": 1.8,
-  "version_modelo": "1.0"
-}
-```
-
-Si aún no hay modelo, responde una estimación de referencia (`metodo: "publicado"`
-o `"referencial"`). Si la ruta no existe en el entrenamiento, responde **400**.
+La respuesta contiene `horas_estimadas`, `mae_horas`, `version_modelo` y
+`datos_sinteticos`. La API responde **400** ante combinaciones de origen,
+destino y embarcación fuera del ajuste. Si faltan los artefactos o el catálogo
+de combinaciones, responde **503**.
 
 ## Endpoints
 
