@@ -1,11 +1,15 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import EstimarTiempo from './pages/EstimarTiempo.jsx'
 import Inicio from './pages/Inicio.jsx'
+import ClasificarEmbarcacion from './pages/ClasificarEmbarcacion.jsx'
+import Historial from './pages/Historial.jsx'
 import Icono from './Icono.jsx'
 
 const paginas = [
   { ruta: '/', titulo: 'Inicio', pagina: <Inicio /> },
   { ruta: '/estimar', titulo: 'Estimar tiempo', pagina: <EstimarTiempo /> },
+  { ruta: '/clasificar', titulo: 'Clasificar embarcación', pagina: <ClasificarEmbarcacion /> },
+  { ruta: '/historial', titulo: 'Historial', pagina: <Historial /> },
 ]
 
 export default function App() {

@@ -1,4 +1,5 @@
 const trazos = {
+  foto: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8" cy="9" r="1.5" /><path d="m4 18 5-5 3 3 4-6 5 7" /></>,
   barco: <><path d="M3 15h18l-4 4H7l-4-4Zm3 0 1-6h9l2.5 6M9 9V6h5v3M9 12h1m3 0h1M2 21c2 1 3 1 5 0 2 1 3 1 5 0 2 1 3 1 5 0 2 1 3 1 5 0" /></>,
   ruta: <><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="6" r="2.5" /><path d="M7.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7.5" /></>,
   reloj: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></>,

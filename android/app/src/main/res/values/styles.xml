@@ -1,0 +1,12 @@
+<resources>
+    <color name="azul">#0C4A6E</color>
+    <color name="verde">#0F766E</color>
+    <color name="gris">#F1F5F9</color>
+    <color name="texto">#415969</color>
+
+    <style name="RioRutas" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/verde</item>
+        <item name="android:statusBarColor">@color/azul</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

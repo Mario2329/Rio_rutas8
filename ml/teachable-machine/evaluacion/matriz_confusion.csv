@@ -1,0 +1,5 @@
+﻿real_predicha,lancha,rapido,ferry,otro
+lancha,7,1,2,0
+rapido,1,7,0,2
+ferry,2,0,6,2
+otro,1,1,0,8

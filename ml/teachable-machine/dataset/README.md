@@ -1,5 +1,7 @@
 # T08 · Dataset de fotografías de embarcaciones
 
+La selección actual utiliza fotografías de Internet (Wikimedia Commons y Openverse). Consulta las fuentes, autores y licencias en `fuentes.csv`. Las imágenes apartadas están fuera del dataset, en `../apartadas/`. El profesor solicita fotografías propias para la entrega.
+
 Reúne al menos **60 fotografías propias por clase**. De cada clase, reserva **10 para la prueba final** y coloca las restantes en entrenamiento. Con el mínimo indicado en el PDF de la T08 (págs. 3–4), el reparto es de 200 fotos de entrenamiento y 40 de prueba.
 
 | Clase | Qué fotografiar | Carpeta de entrenamiento | Carpeta de prueba |

@@ -14,8 +14,11 @@ SECRET_KEY = "django-insecure-cambiar-esta-clave-antes-de-publicar"
 
 DEBUG = True
 
-# 127.0.0.1 -> host local; 10.0.2.2 -> emulador Android (se usará en T08).
+# El emulador usa 10.0.2.2. Para un celular se añade la IP LAN del servidor.
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "10.0.2.2"]
+ALLOWED_HOSTS.extend(
+    host.strip() for host in os.getenv("RIORUTAS_ALLOWED_HOSTS", "").split(",") if host.strip()
+)
 
 
 INSTALLED_APPS = [
@@ -28,6 +31,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "prediccion",
+    "vision",
 ]
 
 MIDDLEWARE = [

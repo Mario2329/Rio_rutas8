@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">RíoRutas</string>
+    <string name="titulo">Clasificar embarcación</string>
+    <string name="seleccionar">Seleccionar fotografía</string>
+    <string name="foto">Fotografía seleccionada</string>
+    <string name="esperando">Elige una foto de tu galería para identificar la embarcación.</string>
+    <string name="clasificando">Clasificando fotografía…</string>
+    <string name="confianza">Confianza del modelo · %1$s</string>
+    <string name="guardando">Guardando en el historial…</string>
+    <string name="guardado">Clasificación guardada en el historial.</string>
+    <string name="error_foto">No se pudo clasificar esta fotografía. Prueba con otra imagen.</string>
+    <string name="error_servidor">Django rechazó el registro. Revisa la dirección y los hosts permitidos.</string>
+    <string name="error_conexion">No se pudo confirmar el registro. Revisa la conexión con Django y el historial antes de reintentar.</string>
+    <string name="reintentar">Reintentar registro</string>
+    <string name="conexion">Configurar conexión</string>
+    <string name="servidor">Dirección de Django</string>
+    <string name="ejemplo_url">http://192.168.1.20:8000</string>
+    <string name="url_invalida">Usa http:// o https:// y el servidor, sin ruta.</string>
+    <string name="guardar">Guardar</string>
+    <string name="rapido">Rápido</string>
+</resources>

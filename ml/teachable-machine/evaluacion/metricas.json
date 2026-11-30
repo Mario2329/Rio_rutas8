@@ -1,0 +1,119 @@
+{
+  "fecha_utc": "2026-11-29T17:12:24.360557+00:00",
+  "modelo_evaluado": "TensorFlow.js",
+  "conjunto": "dataset/prueba",
+  "etiquetas": [
+    "lancha",
+    "rapido",
+    "ferry",
+    "otro"
+  ],
+  "entrenamiento_declarado": {
+    "fotografias": 200,
+    "epocas": 50,
+    "batch_size": 16,
+    "learning_rate": 0.001
+  },
+  "total": 40,
+  "aciertos": 28,
+  "errores": 12,
+  "exactitud_global": 0.7,
+  "por_clase": {
+    "lancha": {
+      "fotos_reales": 10,
+      "predicciones_de_la_clase": 11,
+      "aciertos": 7,
+      "tasa_acierto_clase": 0.7,
+      "precision_positiva": 0.6363636363636364
+    },
+    "rapido": {
+      "fotos_reales": 10,
+      "predicciones_de_la_clase": 9,
+      "aciertos": 7,
+      "tasa_acierto_clase": 0.7,
+      "precision_positiva": 0.7777777777777778
+    },
+    "ferry": {
+      "fotos_reales": 10,
+      "predicciones_de_la_clase": 8,
+      "aciertos": 6,
+      "tasa_acierto_clase": 0.6,
+      "precision_positiva": 0.75
+    },
+    "otro": {
+      "fotos_reales": 10,
+      "predicciones_de_la_clase": 12,
+      "aciertos": 8,
+      "tasa_acierto_clase": 0.8,
+      "precision_positiva": 0.6666666666666666
+    }
+  },
+  "definiciones": {
+    "tasa_acierto_clase": "Aciertos de la clase / fotos reales de esa clase (sensibilidad).",
+    "precision_positiva": "Aciertos de la clase / fotos predichas como esa clase. Si el denominador es cero, se guarda null."
+  },
+  "matriz_confusion": {
+    "filas": "Clase real",
+    "columnas": "Clase predicha",
+    "orden": [
+      "lancha",
+      "rapido",
+      "ferry",
+      "otro"
+    ],
+    "conteos": [
+      [
+        7,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        7,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        6,
+        2
+      ],
+      [
+        1,
+        1,
+        0,
+        8
+      ]
+    ]
+  },
+  "inferencia": {
+    "tensorflowjs": "1.7.4",
+    "backend": "cpu",
+    "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "paquete_npm": "@teachablemachine/image@0.8.5-alpha2",
+    "version_interna": "0.8.4-alpha2",
+    "metodo": "tmImage.load y model.predict(imagen, false). Recorte central proporcional a 224 × 224 en canvas, RGB, sin reflejo, normalización x / 127 - 1. Clase de máxima probabilidad.",
+    "fuente_paquete": "https://registry.npmjs.org/@teachablemachine/image/0.8.5-alpha2"
+  },
+  "modelos_sha256": {
+    "modelos/tensorflowjs/metadata.json": "92a480682aa90f424fdeda1b91b6ef95d8163a44eb35acba6eee0bf68746fdc1",
+    "modelos/tensorflowjs/model.json": "7f4e9af94648ad762eb63a3a6b49189a963eb712eb5db18dc65e0ad49439ccf5",
+    "modelos/tensorflowjs/weights.bin": "de3dc60991f15b7fec919c6f90b777eed73f9d5ed202b06636646498d2e1395a",
+    "modelos/tflite-cuantizado/labels.txt": "7fb3bb170d23cf10d9a702ed4bcc912769c20a1cb613d8aa49df96afc8c5dba5",
+    "modelos/tflite-cuantizado/model.tflite": "cef1d20ffe6384a86c9ddb5e80c51b7e703824c0545ffaa613c5e66fb32e2528"
+  },
+  "tflite": {
+    "formato": "FlatBuffer TFL3 cuantizado",
+    "entrada": "uint8 [1, 224, 224, 3]",
+    "salida": "uint8 [1, 4]",
+    "etiquetas": [
+      "lancha",
+      "rapido",
+      "ferry",
+      "otro"
+    ]
+  },
+  "alcance": "Evaluación sobre 10 fotos de Internet por clase. Cada imagen cambia la tasa de su clase en 10 puntos porcentuales."
+}
